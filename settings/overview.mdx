@@ -105,7 +105,7 @@ Click any detector to open it. Editing lets you:
 
 Where edges are created, assigned to sites, enrolled, and monitored. An edge runs transcoding and inference on hardware at your site, while management and results stay in the Worlds hub. For the full picture, including sizing and network requirements, see [Edge Deployments](/infrastructure/edge-deployments).
 
-The list shows each edge's name, ID, status, last heartbeat, version, and description.
+The list shows each edge's name, ID, description, and last heartbeat, along with its status, version, update state, and any **Version Override**. An edge that's ready to update shows an upgrade button right in the list.
 
 ### Creating an edge
 
@@ -119,9 +119,10 @@ Click **New Edge Deployment**. Three fields:
 
 ### Managing an edge
 
-Opening an edge gives you six blocks:
+Opening an edge gives you seven blocks:
 
 - **Details** - its ID, name, description, and the time of its last heartbeat
+- **Updates** - the edge's update state, its **Installed** and **Available** versions, and the controls to keep it current, covered in [Keeping an edge up to date](#keeping-an-edge-up-to-date) below
 - **Sites** - the sites whose video this edge processes. A site can belong to only one edge.
 - **Enrollment** - issue an enrollment token, which lets the installer fetch that edge's credentials and configuration on first boot. Previously issued tokens are listed with the time they were used.
 - **Environment** - what the edge last reported about itself: cluster node and pod counts, per-node filesystem usage, and its retention and storage figures, along with how long ago it reported
@@ -131,6 +132,21 @@ Opening an edge gives you six blocks:
 **Warning:** Enrollment tokens are single-use and shown only once. Copy the token when you issue it and pass it on through a secure channel. An edge that has already enrolled needs a freshly issued token if it is ever rebuilt or replaced, and Worlds warns you that using it moves the edge to new hardware.
 
 **Note:** Assign an edge's sites before issuing its enrollment token. The edge's scope is bound into the credential it receives when it enrolls.
+
+### Keeping an edge up to date
+
+The hub tells each edge which release it should run, and the **Updates** block shows where the edge stands:
+
+| State | What it means |
+| --- | --- |
+| **Up to date** | The edge runs the release the hub expects |
+| **Update Ready** | A newer release is available and the edge has confirmed it can install it |
+| **Update Not Ready** | A newer release is available, but the edge can't install it yet, with the reason |
+| **Upgrade Queued** | An upgrade has been requested and is waiting for the edge to pick it up |
+| **Updating** | The edge is installing the update |
+| **Update Failed** | The last update didn't complete, with the reason. The edge rolls back to its previous release on its own. |
+
+When an edge shows **Update Ready**, click its upgrade button to request the upgrade. Turn on **Auto-Update** to let the edge install new releases by itself. This also needs auto-update on for your hub, which the Worlds team turns on; until then, the block notes that the edge waits for a manual upgrade. To keep an edge on a specific release, enter a chart version in **Version Override**, or leave it empty to follow the hub.
 
 **Delete** removes the edge from the hub, tears down its transcoders, and releases its detectors back to the cloud for reassignment.
 
