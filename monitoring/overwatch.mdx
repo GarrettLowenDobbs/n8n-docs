@@ -59,7 +59,7 @@ Switch the histogram between **Events** and **Detections** using the toggle at t
 The layers icon in the top right of the map opens the layer controls, shown open in the screenshot at the top of this page.
 
 - **Cameras** - show or hide cameras on the map, with options to hide inactive ones and to show each camera's field of view. Each field of view is measured from the camera's calibration, so it shows how far and how wide that camera really sees.
-- **GPS Detections** and **Visual Detections** - toggled separately and drawn with different markers, so you can bring up GPS-reported positions and camera-based detections independently.
+- **GPS Detections** and **Visual Detections** - toggled separately and drawn with different markers, so you can bring up GPS-reported positions and camera-based detections independently. Detections in the same spot share a single marker with a count; click it to open a panel listing each one.
 - **Events** - show or hide events on the map.
 - **Event Heatmap** - shade the map by where events have been happening (see [Event Heatmap](#event-heatmap)). Available while the Events layer is on.
 - **Geofences** - show or hide the geofences configured for the site.
@@ -115,9 +115,9 @@ Click any event to open its video and captured details, where you can also mark 
 
 **Tip:** Valid/Invalid marks are useful two ways: teams splitting live-monitoring responsibility across a large site can see at a glance whether a teammate already reviewed an event, and the same data helps engineers tune detection logic and improve accuracy over time.
 
-The small menu at the top of an event's detail panel links to its full record in [Event Activity](/monitoring/event-activity). Close the panel by clicking outside it or clicking the arrow in the top left.
+The small menu at the top of an event's detail panel links to its full record in [Event Activity](/monitoring/event-activity). Close the panel with its X. When you opened the event from a camera or a detection, the back link at the top returns you there.
 
-Use the **Filter by name or type** field at the top of the panel to find an event, or click **Filters** for more powerful filtering: by activity, priority, camera, label, status, agent, or validation.
+Use the **Filter by name or type** field at the top of the panel to find an event, or click **Filters** for more powerful filtering: by activity, priority, camera, label, status, agent, or validation. The **Filters** button shows how many filters are on, so it's clear when some events are hidden. Because Normal is off by default, it starts at one.
 
 <Frame>
   ![Worlds Overwatch Activity Detail](/images/Worlds_OverwatchActivityDetail-1.png "Worlds Overwatch Activity Detail")

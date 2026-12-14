@@ -45,6 +45,13 @@
             ]
           },
           {
+            "group": "Operations",
+            "pages": [
+              "operations/world-model",
+              "operations/findings"
+            ]
+          },
+          {
             "group": "Models & Training",
             "pages": [
               "training-space/overview",
